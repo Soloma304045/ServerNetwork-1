@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class DatabaseConnectionTest {
 
     @Test
-    void testGetConnection() throws IOException, SQLException {
+    void getConnection_shouldCreateConnection() throws IOException, SQLException {
         Connection conn = DatabaseConnection.getConnection();
         assertNotNull(conn, "Connection is null");
         conn.close();

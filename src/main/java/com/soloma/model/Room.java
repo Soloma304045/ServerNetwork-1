@@ -3,11 +3,13 @@ package com.soloma.model;
 public class Room {
     private int roomNo;
     private String address;
+    private int square;
     private double price;
 
-    public Room(int room_no, String address, double price) {
-        setRoomNo(room_no);
+    public Room(int roomNo, String address, int square, double price) {
+        setRoomNo(roomNo);
         setAddress(address);
+        setSquare(square);
         setPrice(price);
     }
 
@@ -19,6 +21,12 @@ public class Room {
 
     public String getAddress() { return this.address; }
     public void setAddress(String address) { this.address = address; }
+
+    public int getSquare() { return this.square; }
+    public void setSquare(int square) { 
+        if(square < 0) { throw new IllegalArgumentException("square cannot be negative"); }
+        this.square = square; 
+    }
 
     public double getPrice() { return this.price; }
     public void setPrice(double price) { 
