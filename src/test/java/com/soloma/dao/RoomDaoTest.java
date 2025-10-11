@@ -49,10 +49,10 @@ public class RoomDaoTest {
 
     @Test
     void testUpdateRoom() throws SQLException, IOException {
-        Room room = new Room(1001, "Initial test room", 30, 675.50);
+        Room room = new Room(1001, "Initial test address", 30, 675.50);
         roomDao.addRoom(conn, room);
 
-        room.setAddress("Updated test room");
+        room.setAddress("Updated test address");
         roomDao.updateRoom(conn, room);
 
         Room fetched = roomDao.getRoomById(conn, 1001);
@@ -62,9 +62,11 @@ public class RoomDaoTest {
 
     @Test
     void testDeleteRoom() throws SQLException, IOException {
-        roomDao.deleteRoom(conn, 1000);
+        Room room = new Room(1002, "Test address", 30, 675.50);
+        roomDao.addRoom(conn, room);
 
-        Room fetched = roomDao.getRoomById(conn, 1000);
+        roomDao.deleteRoom(conn, 1002);
+        Room fetched = roomDao.getRoomById(conn, 1002);
 
         assertNull(fetched);
     }

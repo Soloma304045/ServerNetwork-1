@@ -23,7 +23,7 @@ public class RoomDao {
     }
 
     public void addRoom(Connection conn, Room room) throws IOException {
-        String sql = "INSERT INTO ROOMS(room_no, address, square, price) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO rooms (room_no, address, square, price) VALUES (?, ?, ?, ?)";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, room.getRoomNo());
@@ -37,7 +37,7 @@ public class RoomDao {
     }
 
     public Room getRoomById(Connection conn, int roomNo) throws IOException {
-        String sql = "SELECT * FROM ROOMS WHERE room_no = ?";
+        String sql = "SELECT * FROM rooms WHERE room_no = ?";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             
             stmt.setInt(1, roomNo);
