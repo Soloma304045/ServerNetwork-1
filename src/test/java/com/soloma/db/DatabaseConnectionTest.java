@@ -1,4 +1,4 @@
-package com.soloma.dao;
+package com.soloma.db;
 
 import org.junit.jupiter.api.Test;
 import java.sql.Connection;

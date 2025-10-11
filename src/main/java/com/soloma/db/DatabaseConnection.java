@@ -1,4 +1,4 @@
-package com.soloma.dao;
+package com.soloma.db;
 
 import java.io.IOException;
 import java.io.InputStream;
