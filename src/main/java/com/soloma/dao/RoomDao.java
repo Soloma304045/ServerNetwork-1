@@ -1,10 +1,12 @@
 package com.soloma.dao;
 
 import com.soloma.model.Room;
-import com.soloma.db.DatabaseConnection;
 
 import java.io.IOException;
-import java.sql.*;
+import java.sql.SQLException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -20,10 +22,9 @@ public class RoomDao {
         return instance;
     }
 
-    public static void addRoom(Room room) throws IOException {
+    public void addRoom(Connection conn, Room room) throws IOException {
         String sql = "INSERT INTO ROOMS(room_no, address, square, price) VALUES (?, ?, ?, ?)";
-        try (Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, room.getRoomNo());
             stmt.setString(2, room.getAddress());
@@ -35,10 +36,9 @@ public class RoomDao {
         }
     }
 
-    public static Room getRoomById(int roomNo) throws IOException {
+    public Room getRoomById(Connection conn, int roomNo) throws IOException {
         String sql = "SELECT * FROM ROOMS WHERE room_no = ?";
-        try (Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             
             stmt.setInt(1, roomNo);
             ResultSet rs = stmt.executeQuery();
@@ -57,11 +57,10 @@ public class RoomDao {
         return null;
     }
 
-    public static List<Room> getAllRooms() throws IOException {
+    public List<Room> getAllRooms(Connection conn) throws IOException {
         String sql = "SELECT * FROM rooms";
         List<Room> rooms = new ArrayList<>();
-        try(Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(PreparedStatement stmt = conn.prepareStatement(sql)) {
             
             ResultSet rs = stmt.executeQuery();
 
@@ -75,16 +74,16 @@ public class RoomDao {
                     )
                 );
             }
+            return rooms;
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return null;
     }
 
-    public static void updateRoom(Room room) throws IOException {
-        String sql = "UPDATE rooms(address, square, price) SET VALUES (?, ?, ?) WHERE room_no = ?";
-        try(Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql)) {
+    public void updateRoom(Connection conn, Room room) throws IOException {
+        String sql = "UPDATE rooms SET address = ?, square = ?, price = ? WHERE room_no = ?";
+        try(PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, room.getAddress());
             stmt.setInt(2, room.getSquare());
@@ -96,10 +95,9 @@ public class RoomDao {
         }
     }
 
-    public static void deleteRoom(int roomNo) throws IOException {
+    public void deleteRoom(Connection conn, int roomNo) throws IOException {
         String sql = "DELETE FROM rooms WHERE room_no = ?";
-        try(Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(PreparedStatement stmt = conn.prepareStatement(sql)) {
             
             stmt.setInt(1, roomNo);
             stmt.executeQuery();
