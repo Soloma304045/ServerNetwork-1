@@ -14,8 +14,8 @@ public class AgreementTest {
         assertEquals(agreement.getAgreementNo(), 14);
         assertEquals(agreement.getDateStart(), LocalDate.of(2025, 9, 14));
         assertEquals(agreement.getDateEnd(), LocalDate.of(2025, 10, 14));
-        assertEquals(agreement.getRoomNo(), 12);
-        assertEquals(agreement.getRenterNo(), 11);
+        assertEquals(agreement.getRoomId(), 12);
+        assertEquals(agreement.getRenterId(), 11);
     }
 
     @Test
