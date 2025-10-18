@@ -1,0 +1,7 @@
+com\soloma\dao\RenterDaoTest.class
+com\soloma\dao\RoomDaoTest.class
+com\soloma\db\DatabaseConnectionTest.class
+com\soloma\dao\AgreementDaoTest.class
+com\soloma\model\RoomTest.class
+com\soloma\model\RenterTest.class
+com\soloma\model\AgreementTest.class

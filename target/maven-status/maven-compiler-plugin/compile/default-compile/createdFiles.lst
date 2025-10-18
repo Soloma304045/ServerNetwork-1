@@ -1,0 +1,8 @@
+com\soloma\db\DatabaseConnection.class
+com\soloma\dao\AgreementDao.class
+com\soloma\model\Renter.class
+com\soloma\dao\RenterDao.class
+com\soloma\model\Agreement.class
+com\soloma\model\Room.class
+com\soloma\dao\RoomDao.class
+com\soloma\service\Program.class
